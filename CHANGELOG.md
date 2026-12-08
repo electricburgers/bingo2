@@ -4,6 +4,12 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.51] — 2026-12-08
+
+### Added
+- **Press animation on every button** (subtle scale-down while pressed).
+- **Menu motion**: confirm dialogs fade and grow in, expandable sections slide open, and the settings drawer slide is a touch quicker. All respect reduced-motion.
+
 ## [2.50] — 2026-12-08
 
 ### Added
