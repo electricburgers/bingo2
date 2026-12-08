@@ -24,8 +24,8 @@ function enabledPacks(){
 
 /* The lines one pack contributes to a ball. */
 function packLines(pack,n){
-  if(pack==='classic') return CALLS[n]||[];
-  if(pack==='jersey')  return [...(JERSEY_LINES[n]||[]), ...(PARKWAY_EXITS[n]?[PARKWAY_EXITS[n]]:[]), ...parkwayAlso(n), ...(STATE_LINES[n]||[])];
+  if(pack==='classic') return [...(CALLS[n]||[]), ...(STATE_LINES[n]||[])];
+  if(pack==='jersey')  return [...(JERSEY_LINES[n]||[]), ...(PARKWAY_EXITS[n]?[PARKWAY_EXITS[n]]:[]), ...parkwayAlso(n)];
   if(pack==='nerd')    return NERD_LINES[n]||[];
   if(pack==='sports')  return SPORTS_LINES[n]||[];
   return [];
