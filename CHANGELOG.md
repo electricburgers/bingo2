@@ -4,6 +4,11 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.49] — 2026-12-08
+
+### Changed
+- **The US states banter (1–50, in order of admission) now lives in the Classic pack** instead of Jersey, so it shows with the traditional lingo and also when Classic is the fallback.
+
 ## [2.48] — 2026-12-08
 
 ### Added

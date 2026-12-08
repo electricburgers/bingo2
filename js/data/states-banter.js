@@ -1,5 +1,5 @@
 "use strict";
-/* US states in order of admission to the Union: ball N = the Nth state (1–50). Part of the Jersey pack. */
+/* US states in order of admission to the Union: ball N = the Nth state (1–50). Part of the Classic pack. */
 const STATE_LINES = {
   1:["The 1st state: Delaware — The First State! Joined the Union Dec 7, 1787."],
   2:["The 2nd state: Pennsylvania — The Keystone State! Joined the Union Dec 12, 1787."],
