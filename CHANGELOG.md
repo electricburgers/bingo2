@@ -4,6 +4,11 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.48] — 2026-12-08
+
+### Added
+- **US states as banter, in order of admission to the Union** (Jersey pack): ball 1 is Delaware, 2 Pennsylvania, 3 New Jersey … 50 Hawaii, each with its nickname and statehood date. Balls 51–75 are unchanged.
+
 ## [2.47] — 2026-10-16
 
 ### Added
