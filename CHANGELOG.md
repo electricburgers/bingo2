@@ -4,6 +4,11 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.50] — 2026-12-08
+
+### Added
+- **Test audit + 60 new tests** (`tests/core-logic.test.mjs`) for logic that had no direct coverage: import sanitizers (`isValidBallArray`, `sanitizeWinners/Times/Strings/History`), B-I-N-G-O column mapping, pattern column limits and eligible balls, WCAG contrast and color helpers, `clampNum`/`esc`/`stamp`, pack toggling, and session/CSV export. Suite is now 490 tests.
+
 ## [2.49] — 2026-12-08
 
 ### Changed
