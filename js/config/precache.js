@@ -18,6 +18,7 @@ self.PRECACHE_URLS = [
   "./js/data/themes.js",
   "./js/data/packs.js",
   "./js/data/jersey-banter.js",
+  "./js/data/states-banter.js",
   "./js/data/nerd-banter.js",
   "./js/data/sports-banter.js",
   "./js/core/state.js",
