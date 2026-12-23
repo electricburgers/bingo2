@@ -32,7 +32,7 @@ function renderLog(){
   $('#sGames').textContent=S.session.games;
 
   // Winners panel — always same format: name (if any) · pattern · call # · time
-  const allNames=S.winners.filter(w=>w.name).map(w=>esc(w.name));
+  const allNames=winnerNames(S.winners);
   const banner=allNames.length
     ? `<div class="congrats-banner">🎉 Tonight's winners: <b>${allNames.join(', ')}</b></div>` : '';
   $('#winList').innerHTML=banner+S.winners.map(w=>{
@@ -43,7 +43,7 @@ function renderLog(){
   // history
   $('#historyList').innerHTML = S.history.length
     ? S.history.map((h,i)=>{
-        const names=h.winnerRecs?h.winnerRecs.filter(w=>w.name).map(w=>esc(w.name)):[];
+        const names=winnerNames(h.winnerRecs);
         return `Game ${i+1}: ${h.calls} calls · ${h.winners} winner(s)${names.length?' ('+names.join(', ')+')':''} · ${fmtTime(h.ended)}`;
       }).join('<br>')
     : '<span class="muted">No archived games this session.</span>';

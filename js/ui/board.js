@@ -8,9 +8,7 @@ function buildBoard(){
   for(let c=0;c<5;c++){
     const col=document.createElement('div'); col.className='bcol'; col.dataset.col=c;
     const head=document.createElement('div'); head.className='bhead';
-    head.textContent=LETTERS[c]; head.style.setProperty('--lc',`var(--col-${LETTERS[c]})`);
-    head.style.setProperty('--lc-bg',`var(--col-${LETTERS[c]}-bg)`);
-    head.style.setProperty('--lc-text',`var(--col-${LETTERS[c]}-text)`);
+    head.textContent=LETTERS[c]; letterVars(head,LETTERS[c]);
     col.appendChild(head);
     for(let r=0;r<15;r++){
       const n=c*15+r+1;
@@ -19,9 +17,7 @@ function buildBoard(){
       cell.className='cell'; cell.dataset.n=n; cell.textContent=n;
       cell.setAttribute('aria-label', `${LETTERS[c]} ${n}`);
       cell.setAttribute('aria-pressed','false');
-      cell.style.setProperty('--lc',     `var(--col-${LETTERS[c]})`);
-      cell.style.setProperty('--lc-bg',  `var(--col-${LETTERS[c]}-bg)`);
-      cell.style.setProperty('--lc-text',`var(--col-${LETTERS[c]}-text)`);
+      letterVars(cell,LETTERS[c]);
       col.appendChild(cell);
       boardCells.push(cell);
     }
@@ -74,7 +70,15 @@ function flashFind(n){
   const cell=boardCells[n-1]; if(cell)cell.classList.add('found');
   _foundCell=cell||null;
   const idx=S.called.indexOf(n);
-  if(idx>=0){ ensureTimes(); $('#findNote').innerHTML=`<b style="color:var(--good-fg)">${letterFor(n)} ${n}</b> — call #${idx+1}${S.callTimes&&S.callTimes[idx]?' at '+fmtTime(S.callTimes[idx]):''}`; }
-  else $('#findNote').innerHTML=`<b style="color:var(--warn)">${n}</b> — not called yet`;
+  const note=$('#findNote'), b=document.createElement('b');
+  note.textContent='';
+  if(idx>=0){
+    ensureTimes();
+    b.style.color='var(--good-fg)'; b.textContent=`${letterFor(n)} ${n}`;
+    note.append(b, ` — call #${idx+1}${S.callTimes&&S.callTimes[idx]?' at '+fmtTime(S.callTimes[idx]):''}`);
+  } else {
+    b.style.color='var(--warn)'; b.textContent=String(n);
+    note.append(b, ' — not called yet');
+  }
   if(cell) cell.scrollIntoView({block:'nearest',behavior:'smooth'});
 }

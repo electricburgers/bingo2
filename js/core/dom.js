@@ -19,6 +19,14 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 }[c]));
+/* Escaped winner names from a list of winner records (log, history and report all need this). */
+const winnerNames = recs => (recs||[]).filter(w=>w&&w.name).map(w=>esc(w.name));
+/* Point an element's per-letter CSS variables at the theme's B/I/N/G/O colors. */
+const letterVars = (el,L) => {
+  el.style.setProperty('--lc',`var(--col-${L})`);
+  el.style.setProperty('--lc-bg',`var(--col-${L}-bg)`);
+  el.style.setProperty('--lc-text',`var(--col-${L}-text)`);
+};
 /* Keep the visual "on" state and the aria-pressed state of a toggle button in sync
    so screen reader users get the same on/off signal as sighted users. */
 const setToggle = (el,on) => { el.classList.toggle('on',on); el.setAttribute('aria-pressed', on?'true':'false'); };

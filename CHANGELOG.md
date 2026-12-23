@@ -4,6 +4,27 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.52] — 2026-12-22
+
+### Security
+- **Bad dates can no longer crash the app.** `fmtTime` returns blank for an invalid date, and imports replace invalid timestamps (`ts`, `ended`, `callTimes`) with the current time. Previously one hand-edited file could break rendering on every launch.
+- **Stricter import validation**: a game holds at most 75 unique balls (no duplicates), and winner `callCount` is bounded to 0–75.
+- **Saved state is shape-checked on load**: wrong-typed fields fall back to defaults, and called balls are filtered to unique 1–75.
+- **Letter-color swatches** are built with DOM calls, and `rgbToHex` only returns strict `#rrggbb`, closing an attribute-injection path through tampered storage.
+- **Find note** (`#findNote`) is built with `textContent` instead of `innerHTML`.
+- **Night report** toolbar no longer relies on inline handlers/scripts, which the app's CSP can block in the report window. Print, Download and Close are wired from the app.
+
+### Changed
+- **Auto-call pauses when the app is backgrounded**, instead of drifting while timers are throttled.
+- Banter shuffle uses `Set` lookups; history import sanitizes winners once instead of twice.
+- Toasts are also announced to screen readers (new polite live region).
+- Name inputs: autocomplete off, word capitalization, "done" return key, 60-character limit.
+- Hover styles apply only on devices that can hover (no stuck hover on touch); board cells have a 30px minimum height on touch screens.
+
+### Refactored
+- Shared helpers: `winnerNames`, `letterVars`, `isoOrNow`/`isValidISO`, `cleanStr`, `autoMs`.
+- 10 new tests (`tests/hardening.test.mjs`). Suite is now 500 tests.
+
 ## [2.51] — 2026-12-08
 
 ### Added

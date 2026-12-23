@@ -5,44 +5,49 @@
    its shape. Reject anything that isn't a plausible bingo session before it
    touches app state (bad ball numbers, oversized arrays, wrong types). */
 const MAX_IMPORT_ITEMS = 5000;
+/* A real game has at most TOTAL balls and never repeats one — duplicates would push "balls left" negative. */
 function isValidBallArray(a){
-  return Array.isArray(a) && a.length<=MAX_IMPORT_ITEMS &&
-    a.every(n=>Number.isInteger(n) && n>=1 && n<=TOTAL);
+  return Array.isArray(a) && a.length<=TOTAL &&
+    a.every(n=>Number.isInteger(n) && n>=1 && n<=TOTAL) && new Set(a).size===a.length;
 }
+const cleanStr = (s,fallback)=> typeof s==='string' ? s.slice(0,120) : fallback;
 function sanitizeWinners(arr){
   if(!Array.isArray(arr)) return [];
   return arr.slice(0,MAX_IMPORT_ITEMS)
     .filter(w=>w && typeof w==='object')
     .map(w=>({
-      name: typeof w.name==='string' ? w.name.slice(0,120) : '',
-      pattern: typeof w.pattern==='string' ? w.pattern.slice(0,120) : 'Unknown',
-      ts: typeof w.ts==='string' ? w.ts : new Date().toISOString(),
-      callCount: Number.isFinite(w.callCount) ? w.callCount : 0,
+      name: cleanStr(w.name,''),
+      pattern: cleanStr(w.pattern,'Unknown'),
+      ts: isoOrNow(w.ts),
+      callCount: Number.isInteger(w.callCount) && w.callCount>=0 && w.callCount<=TOTAL ? w.callCount : 0,
       lastBall: Number.isInteger(w.lastBall) && w.lastBall>=1 && w.lastBall<=TOTAL ? w.lastBall : null,
     }));
 }
 function sanitizeTimes(arr,len){
   if(!Array.isArray(arr)) return [];
-  return arr.slice(0,len).map(t=>typeof t==='string' ? t : new Date().toISOString());
+  return arr.slice(0,len).map(isoOrNow);
 }
 function sanitizeStrings(arr,len,fallback){
   if(!Array.isArray(arr)) return [];
-  return arr.slice(0,len).map(s=>typeof s==='string' ? s.slice(0,120) : fallback);
+  return arr.slice(0,len).map(s=>cleanStr(s,fallback));
 }
 function sanitizeHistory(arr){
   if(!Array.isArray(arr)) return [];
   return arr.slice(0,MAX_IMPORT_ITEMS)
     .filter(h=>h && typeof h==='object' && isValidBallArray(h.order))
-    .map(h=>({
-      ended: typeof h.ended==='string' ? h.ended : new Date().toISOString(),
-      calls: h.order.length,
-      winners: sanitizeWinners(h.winnerRecs).length,
-      pattern: typeof h.pattern==='string' ? h.pattern.slice(0,120) : 'Unknown',
-      order: h.order.slice(),
-      times: sanitizeTimes(h.times, h.order.length),
-      patterns: sanitizeStrings(h.patterns, h.order.length, typeof h.pattern==='string' ? h.pattern : 'Unknown'),
-      winnerRecs: sanitizeWinners(h.winnerRecs),
-    }));
+    .map(h=>{
+      const winnerRecs=sanitizeWinners(h.winnerRecs); // once, not twice
+      return {
+        ended: isoOrNow(h.ended),
+        calls: h.order.length,
+        winners: winnerRecs.length,
+        pattern: cleanStr(h.pattern,'Unknown'),
+        order: h.order.slice(),
+        times: sanitizeTimes(h.times, h.order.length),
+        patterns: sanitizeStrings(h.patterns, h.order.length, cleanStr(h.pattern,'Unknown')),
+        winnerRecs,
+      };
+    });
 }
 function loadJSON(file){
   const reader=new FileReader();

@@ -33,7 +33,26 @@ function defaultState(){
 
 let S = load() || defaultState();
 
-function load(){ try{const r=localStorage.getItem(STORAGE_KEY);return r?JSON.parse(r):null;}catch(e){return null;} }
+/* Storage can be hand-edited or corrupted: keep only a plausible shape, and fall back to defaults per field. */
+function load(){
+  try{
+    const r=localStorage.getItem(STORAGE_KEY); if(!r) return null;
+    const o=JSON.parse(r);
+    if(!o || typeof o!=='object' || Array.isArray(o)) return null;
+    const d=defaultState();
+    for(const k of Object.keys(d)){
+      const want=d[k];
+      const ok = Array.isArray(want) ? Array.isArray(o[k])
+        : (want && typeof want==='object') ? (o[k] && typeof o[k]==='object' && !Array.isArray(o[k]))
+        : typeof o[k]===typeof want;
+      if(!ok) o[k]=want;
+    }
+    o.called=o.called.filter((n,i,a)=>Number.isInteger(n) && n>=1 && n<=TOTAL && a.indexOf(n)===i);
+    o.settings={...d.settings,...o.settings};
+    o.settings.letters={...d.settings.letters,...(o.settings.letters&&typeof o.settings.letters==='object'?o.settings.letters:{})};
+    return o;
+  }catch(e){return null;}
+}
 let _saveTimer=null;
 function flushSave(){
   if(_saveTimer){ clearTimeout(_saveTimer); _saveTimer=null; }

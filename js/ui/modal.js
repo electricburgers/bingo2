@@ -14,4 +14,4 @@ function confirmModal(title,text,onOk,opts){
 }
 function closeModal(){ closeDialog($('#modal')); $('#modalExtra').innerHTML=''; modalOk=null; modalCancelFn=null; }
 let toastT=null;
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); const sr=$('#srToast'); if(sr) sr.textContent=msg; clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }

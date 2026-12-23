@@ -65,8 +65,10 @@ function pickVariantIndex(n, rand){
   const v=callVariants(n);
   if(v.length<2) return 0;
   S.calloutSeen=S.calloutSeen||{};
-  let seen=(S.calloutSeen[n]||[]).filter(t=>v.includes(t));
-  let pool=v.map((_,i)=>i).filter(i=>!seen.includes(v[i]));
+  const vset=new Set(v);
+  let seen=(S.calloutSeen[n]||[]).filter(t=>vset.has(t));
+  const seenSet=new Set(seen);
+  let pool=v.map((_,i)=>i).filter(i=>!seenSet.has(v[i]));
   if(!pool.length){                                   // everything shown: new round, but not the same line twice in a row
     const last=seen[seen.length-1];
     seen=[];

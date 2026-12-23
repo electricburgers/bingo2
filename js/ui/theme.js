@@ -84,11 +84,18 @@ function buildSwatches(){
   const row=$('#swatchRow'); row.innerHTML='';
   LETTERS.forEach(L=>{
     const wrap=document.createElement('label'); wrap.className='swatch'; wrap.style.color=`var(--col-${L}-fg)`;
-    wrap.innerHTML=`${L}<input type="color" value="${rgbToHex(S.settings.letters[L])}">`;
-    wrap.querySelector('input').addEventListener('input',e=>{
+    const inp=document.createElement('input'); inp.type='color'; inp.value=rgbToHex(S.settings.letters[L]);
+    wrap.append(L, inp);
+    inp.addEventListener('input',e=>{
       S.settings.letters[L]=e.target.value; save(); applyTheme(); renderBall(false); renderRecent(); paintBoard();
     });
     row.appendChild(wrap);
   });
 }
-function rgbToHex(c){ if(!c)return '#ffffff'; c=c.trim(); if(c[0]==='#')return c; const m=c.match(/\d+/g); if(!m)return '#ffffff'; return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''); }
+/* Always returns a strict #rrggbb (it ends up in an <input type=color> value, and storage may be tampered with). */
+function rgbToHex(c){
+  if(typeof c!=='string') return '#ffffff'; c=c.trim();
+  if(/^#[0-9a-f]{6}$/i.test(c)) return c;
+  const m=c.match(/\d+/g); if(!m||m.length<3) return '#ffffff';
+  return '#'+m.slice(0,3).map(x=>Math.min(255,+x).toString(16).padStart(2,'0')).join('');
+}

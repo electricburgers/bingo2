@@ -71,7 +71,8 @@
     padding:9px 11px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;
     min-height:44px;
   }
-  .iconbtn:hover{background:var(--surface-2)}
+  .grow{flex:1}
+  @media (hover:hover){.iconbtn:hover{background:var(--surface-2)}}
   .iconbtn.on{border-color:var(--accent);color:var(--accent-fg)}
   /* Icon-only square buttons for the topbar */
   .topbtn{
@@ -80,7 +81,7 @@
     display:flex;align-items:center;justify-content:center;
     touch-action:manipulation;
   }
-  .topbtn:hover{background:var(--surface-2)}
+  @media (hover:hover){.topbtn:hover{background:var(--surface-2)}}
 
   /* ---------- Layout grid ---------- */
   .grid{display:grid;gap:14px;grid-template-columns:1fr}
@@ -153,7 +154,7 @@
   .pack-opt:last-child{border-bottom:none}
   .pack-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
   .pack-txt small{color:var(--muted);font-size:.78rem;font-weight:600}
-  .cyclebtn:hover{color:var(--accent-fg);border-color:var(--accent)}
+  @media (hover:hover){.cyclebtn:hover{color:var(--accent-fg);border-color:var(--accent)}}
   .cyclebtn:active{transform:scale(.96)}
   .bs-callout{font-weight:800;color:var(--accent-fg);font-size:clamp(1.1rem,4.5vw,2.6rem);min-height:1.2em;padding:0 12px;text-align:center}
   .collapser{cursor:pointer;user-select:none}
@@ -178,7 +179,7 @@
     flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
     padding:12px;font-weight:700;font-size:.9rem;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;
   }
-  .btn:hover{background:var(--line)}
+  @media (hover:hover){.btn:hover{background:var(--line)}}
   .btn.on{border-color:var(--accent);color:var(--accent-fg)}
   .btn.danger{color:var(--warn)}
 
@@ -225,7 +226,7 @@
   .pat-head select{flex:1}
   .pat-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:228px;overflow-y:auto;overflow-x:hidden;padding:2px}
   .ptile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:.72rem;font-weight:700;text-align:center;line-height:1.1}
-  .ptile:hover{border-color:var(--muted)}
+  @media (hover:hover){.ptile:hover{border-color:var(--muted)}}
   .ptile.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
   .ptile .mini{width:46px;height:46px;gap:2px}
   .ptile.add{justify-content:center;color:var(--accent-fg);font-size:.74rem}
@@ -261,6 +262,7 @@
     transition:background .15s,color .15s,transform .15s;cursor:pointer;user-select:none;
     line-height:1.15;
   }
+  @media (pointer:coarse){ .cell{min-height:30px} }
   .cell.called{
     background:var(--lc-bg,var(--lc,var(--accent)));
     color:var(--lc-text,#000);

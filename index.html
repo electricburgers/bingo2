@@ -94,7 +94,7 @@
           <p class="pat-cap" style="margin:12px 0 0">Tap cells to define a pattern, then save it.</p>
           <div class="editor" id="editorGrid"></div>
           <div class="btn-row">
-            <input type="text" id="customName" placeholder="Pattern name" style="flex:1">
+            <input type="text" id="customName" class="grow" placeholder="Pattern name" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="60">
             <button class="btn" id="saveCustom" style="flex:0 0 auto">Save</button>
           </div>
         </div><!-- /customEditor -->
@@ -211,7 +211,7 @@
         <label class="fld">Text <input type="color" id="cText" style="height:40px"></label>
       </div>
       <div class="btn-row">
-        <input type="text" id="themeName" placeholder="Theme name" style="flex:1">
+        <input type="text" id="themeName" class="grow" placeholder="Theme name" autocomplete="off" autocapitalize="words" enterkeyhint="done" maxlength="60">
         <button class="btn" id="saveTheme" style="flex:0 0 auto">Save preset</button>
       </div>
     </div>
@@ -297,6 +297,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="sr-only" id="srToast" aria-live="polite" aria-atomic="true"></div>
 <div class="sr-only" id="srAnnounce" aria-live="assertive" aria-atomic="true"></div>
 
 <script src="js/config/version.js" defer></script>
