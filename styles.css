@@ -83,6 +83,31 @@
   }
   @media (hover:hover){.topbtn:hover{background:var(--surface-2)}}
 
+
+  /* ---------- Scroll-away call banner ----------
+     Slides down from the top once the big ball + banter have scrolled off-screen, so the current call stays
+     visible while you scan the board. Toggled by js/ui/call-banner.js. */
+  .callbanner{
+    position:fixed;top:0;left:0;right:0;z-index:35;display:flex;align-items:center;gap:12px;text-align:left;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 12px) 10px calc(env(safe-area-inset-left,0px) + 12px);
+    background:var(--surface);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.45);
+    transform:translateY(-110%);visibility:hidden;transition:transform .22s cubic-bezier(.2,.9,.3,1),visibility 0s .22s;
+  }
+  .callbanner.show{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+  .cb-ball{
+    flex:0 0 auto;width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;
+    background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.22), rgba(255,255,255,0) 42%), var(--surface-2);
+    border:3px solid var(--ball-color,var(--line));
+  }
+  .cb-l{font-size:.8rem;font-weight:900;color:var(--ball-text,var(--text))}
+  .cb-n{font-size:1.35rem;font-weight:900;letter-spacing:-.03em}
+  .cb-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .cb-k{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+  .cb-k b{color:var(--text)}
+  .cb-t{font-size:.9rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cb-up{flex:0 0 auto;color:var(--muted);font-size:1.1rem}
+  .callbanner:active:not(:disabled){transform:none}
+
   /* ---------- Layout grid ---------- */
   .grid{display:grid;gap:14px;grid-template-columns:1fr}
   @media(min-width:700px){ .grid{grid-template-columns:1fr 1fr} .col-call{grid-column:1} .col-board{grid-column:2} .col-audit{grid-column:1 / -1} }

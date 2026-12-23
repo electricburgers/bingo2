@@ -4,6 +4,11 @@ All notable changes to Bingo Caller. Newest first. Versions before 2.29 were bac
 history; commits that didn't carry a version bump are listed under the next version that shipped them,
 each tagged with its short hash and date. Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.53] — 2026-12-23
+
+### Added
+- **Scroll-away call banner.** When the big ball and its banter scroll off the top of the screen, a banner slides down showing the current ball (letter and number in its color), the call count and the banter (clamped to two lines). Tap it to jump back to the ball. It stays hidden until a ball has been called, updates live on each call or banter change, respects the top safe area, and sits above the mobile dock but below dialogs and drawers.
+
 ## [2.52] — 2026-12-22
 
 ### Security

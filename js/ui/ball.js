@@ -36,6 +36,7 @@ function renderBall(pop){
   }
   $('#callout').textContent=co;
   $('#bsCallout').textContent=co;
+  renderCallBanner(last, co);
   // big screen mirror
   $('#bsLetter').textContent=last?letterFor(last):'';
   $('#bsNum').textContent=last?last:'—';

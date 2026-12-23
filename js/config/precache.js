@@ -32,6 +32,7 @@ self.PRECACHE_URLS = [
   "./js/ui/theme.js",
   "./js/ui/packs.js",
   "./js/ui/ball.js",
+  "./js/ui/call-banner.js",
   "./js/ui/recent.js",
   "./js/ui/board.js",
   "./js/ui/pattern-picker.js",

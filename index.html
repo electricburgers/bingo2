@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<button class="callbanner" id="callBanner" type="button" tabindex="-1" aria-hidden="true" title="Back to the ball">
+  <span class="cb-ball" id="cbBall"><span class="cb-l" id="cbLetter"></span><span class="cb-n" id="cbNum"></span></span>
+  <span class="cb-txt"><span class="cb-k">Call <b id="cbIdx">0</b></span><span class="cb-t" id="cbText"></span></span>
+  <span class="cb-up" aria-hidden="true">⌃</span>
+</button>
 <div class="app">
   <div class="topbar">
     <div class="brand">
@@ -327,6 +332,7 @@
 <script src="js/ui/theme.js" defer></script>
 <script src="js/ui/packs.js" defer></script>
 <script src="js/ui/ball.js" defer></script>
+<script src="js/ui/call-banner.js" defer></script>
 <script src="js/ui/recent.js" defer></script>
 <script src="js/ui/board.js" defer></script>
 <script src="js/ui/pattern-picker.js" defer></script>

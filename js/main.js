@@ -19,6 +19,7 @@ function init(){
   wireOverlays();
   wireKeyboard();
   wireDock();
+  wireCallBanner();
   registerPWA();
 }
 
